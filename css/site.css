@@ -2194,3 +2194,6 @@ html, body { overflow-x: clip; }
 }
 .foot-in, .foot-mail { min-height: 2.75rem; display: inline-flex; align-items: center; }
 .q-two { align-items: start; }
+/* v21: sem contorno de foco nem destaque de toque nas regiões do mapa (a navegação por teclado fica nos botões da lista) */
+.at2-map svg, .at2-map path, .atlas-map svg, .atlas-map path { outline: none !important; -webkit-tap-highlight-color: transparent; }
+.at2-map svg:focus, .at2-map path:focus, .atlas-map svg:focus, .atlas-map path:focus { outline: none !important; }
