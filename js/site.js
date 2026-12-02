@@ -160,16 +160,18 @@
     });
   });
 
-  /* mapa por região: passar o mouse (ou tocar) pinta a região inteira, sem clique */
+  /* mapa por região: passar o mouse pinta a região; tocar/clicar fixa a região e mostra o conteúdo */
   document.querySelectorAll('[data-regions]').forEach((root) => {
-    const set = (r) => { if (r) root.dataset.hot = r; else delete root.dataset.hot; };
+    let sel = 'ne';
+    const paint = (r) => { root.dataset.hot = r || sel; };
+    paint();
     root.querySelectorAll('[data-region], path[data-r]').forEach((el) => {
       const r = el.dataset.region || el.dataset.r;
-      el.addEventListener('mouseenter', () => set(r));
-      el.addEventListener('mouseleave', () => set(null));
-      el.addEventListener('focus', () => set(r));
-      el.addEventListener('blur', () => set(null));
-      el.addEventListener('click', () => set(r));
+      el.addEventListener('mouseenter', () => paint(r));
+      el.addEventListener('mouseleave', () => paint());
+      el.addEventListener('focus', () => paint(r));
+      el.addEventListener('blur', () => paint());
+      el.addEventListener('click', () => { sel = r; paint(); });
     });
   });
 

@@ -2128,3 +2128,69 @@ html, body { overflow-x: clip; }
 .tablet-screen .ui-table td:nth-child(2) { white-space: normal; }
 .tablet-screen .pill { font-size: .75rem; padding: .18rem .45rem; }
 @media (min-width: 901px) { .tablet-screen .ui-table { table-layout: auto; width: 100%; } }
+
+/* ===== v21 (02/12) ===== */
+.at2-detail { display: grid; margin-top: 1.25rem; }
+.at2-detail + .at2-list { margin-top: .75rem; }
+.at2-d { grid-area: 1 / 1; padding: 1rem 1.25rem 1.1rem; background: var(--navy); color: #fff; border-left: .45rem solid var(--rc); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 250ms ease, transform 300ms ease, visibility 0s 250ms; }
+.at2-d h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; }
+.at2-d p { margin-top: .4rem; font-size: 1rem; line-height: 1.45; color: #fff; }
+.at2-d .at2-d-sub { font-size: .875rem; color: rgba(255,255,255,.75); }
+.at2[data-hot=ne] .at2-d[data-d=ne], .at2[data-hot=se] .at2-d[data-d=se], .at2[data-hot=nco] .at2-d[data-d=nco], .at2[data-hot=su] .at2-d[data-d=su] { opacity: 1; visibility: visible; transform: none; transition: opacity 250ms ease, transform 300ms ease; }
+@media (max-width: 900px) { .at2-detail { order: 3; margin-top: 0; } .at2-list { order: 4; } .at2-detail + .at2-list { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .at2-d { transition: none; transform: none; } }
+
+/* v21: telas dos heros de solução mais compactas, cabem em uma tela só */
+.ui-ok { background: var(--ok); color: #fff; padding: .8rem .9rem .75rem; }
+.ui-ok b { display: block; font-size: 1.75rem; letter-spacing: -.05em; line-height: 1; }
+.ui-ok span { font-size: .8125rem; }
+.ui-body--phone { padding: .3rem 1rem 1rem; gap: .65rem; }
+.ui-body--phone .ui-title span { display: none; }
+.ui-body--phone .ui-title strong { font-size: 1rem; }
+.phone { width: min(100%, 16rem); padding: .55rem; border-radius: 2rem; }
+.phone-screen { min-height: 0; border-radius: 1.5rem; }
+.phone-top { padding: .65rem 1rem .25rem; font-size: .75rem; }
+.phone .ui-field { padding: .45rem .7rem; font-size: .8125rem; }
+.phone .ui-field span { font-size: .6875rem; }
+.phone .ui-table th { font-size: .75rem; padding: .35rem .4rem; }
+.phone .ui-table td { padding: .4rem .4rem; font-size: .8125rem; white-space: nowrap; }
+.phone .pill { font-size: .6875rem; padding: .15rem .4rem; }
+.ui-note { margin-top: .1rem; font-size: .75rem; line-height: 1.35; }
+.ph-side:has(.phone) .sample { text-align: center; margin-top: .6rem; }
+/* painel de fornecedores */
+.ph-side:has(.ui-shell) { max-width: 35rem; justify-self: end; width: 100%; }
+.ui-shell { min-height: 0; }
+.ph-side .ui-bar { padding: .6rem 1rem; font-size: .8125rem; }
+.ph-side .ui-bar img { width: 78px; }
+.ph-side .ui-shell .ui-body { padding: .85rem 1rem 1rem; gap: .7rem; }
+.ph-side .ui-shell .ui-title strong { font-size: 1.0625rem; }
+.ph-side .ui-shell .ui-title span { font-size: .8125rem; }
+.ph-side .ui-shell .ui-kpis { gap: .45rem; }
+.ph-side .ui-shell .ui-kpis div { padding: .5rem .65rem; }
+.ph-side .ui-shell .ui-kpis b { font-size: 1.3rem; }
+.ph-side .ui-shell .ui-kpis span { font-size: .75rem; }
+.ph-side .ui-shell .ui-table th { padding: .35rem .5rem; font-size: .75rem; }
+.ph-side .ui-shell .ui-table td { padding: .42rem .5rem; font-size: .875rem; }
+.ph-side .ui-shell .pill { font-size: .75rem; }
+@media (max-width: 900px) { .ph-side:has(.ui-shell) { max-width: none; } }
+.phone { width: min(100%, 16.5rem); }
+.ui-body--phone { padding: .3rem .8rem .9rem; }
+.phone .ui-table { table-layout: fixed; }
+.phone .ui-table th:first-child, .phone .ui-table td:first-child { width: 3rem; padding-inline: .3rem; }
+.phone .ui-table th:last-child, .phone .ui-table td:last-child { width: 4.9rem; padding-inline: .2rem .1rem; }
+.phone .ui-table td:nth-child(2) { overflow: hidden; text-overflow: ellipsis; }
+.phone .ui-table td { font-size: .78rem; }
+/* v21: tela de visitantes, uma coluna no celular e tabela que cabe em 601-1100px */
+@media (max-width: 600px) { .tablet-screen { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
+@media (min-width: 601px) { .tablet-screen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tablet-screen .ui-body { padding: 1rem; } .tablet-screen .ui-table td:nth-child(2) { white-space: nowrap; } .tablet-screen .ui-table td:first-child { width: 3.4rem; } }
+/* alvos de toque do rodapé */
+.foot-ck { min-height: 2.5rem; padding-block: .4rem; }
+@media (min-width: 601px) and (max-width: 1180px) {
+  .tablet-screen { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+  .tablet-screen .ui-body + .ui-body { padding-inline: .7rem; }
+  .tablet-screen .ui-table td { padding-inline: .2rem; font-size: .75rem; }
+  .tablet-screen .ui-table td:first-child { width: 2.6rem; }
+  .tablet-screen .pill { font-size: .6875rem; padding: .15rem .35rem; }
+}
+.foot-in, .foot-mail { min-height: 2.75rem; display: inline-flex; align-items: center; }
+.q-two { align-items: start; }
