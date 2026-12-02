@@ -1899,7 +1899,7 @@ html, body { overflow-x: clip; }
 .at2[data-hot=ne] [data-region=ne] .at2-chips, .at2[data-hot=se] [data-region=se] .at2-chips, .at2[data-hot=nco] [data-region=nco] .at2-chips, .at2[data-hot=su] [data-region=su] .at2-chips { color: var(--ink); }
 .at2-reg:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .at2-map { width: min(100%, 40rem); margin-inline: auto; aspect-ratio: 613 / 639; }
-.at2-map svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.at2-map > svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .at2-map path { fill: color-mix(in srgb, var(--rc) 58%, #eef1ea); stroke: #fff; stroke-width: 1; cursor: pointer; transition: fill 250ms ease; }
 .at2[data-hot=ne] path[data-r=ne], .at2[data-hot=se] path[data-r=se], .at2[data-hot=nco] path[data-r=nco], .at2[data-hot=su] path[data-r=su] { fill: var(--rc); }
 @media (max-width: 900px) {
@@ -2197,3 +2197,28 @@ html, body { overflow-x: clip; }
 /* v21: sem contorno de foco nem destaque de toque nas regiões do mapa (a navegação por teclado fica nos botões da lista) */
 .at2-map svg, .at2-map path, .atlas-map svg, .atlas-map path { outline: none !important; -webkit-tap-highlight-color: transparent; }
 .at2-map svg:focus, .at2-map path:focus, .atlas-map svg:focus, .atlas-map path:focus { outline: none !important; }
+
+/* v21: zoom na região com ícones das frentes */
+.at2-map { position: relative; }
+.at2-map path { transition: fill 250ms ease, opacity 450ms ease; }
+.at2[data-zoom] .at2-map > svg { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(180deg, transparent, #000 3%, #000 97%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(180deg, transparent, #000 3%, #000 97%, transparent); mask-composite: intersect; }
+.at2[data-zoom=ne] .at2-map path:not([data-r=ne]), .at2[data-zoom=se] .at2-map path:not([data-r=se]), .at2[data-zoom=nco] .at2-map path:not([data-r=nco]), .at2[data-zoom=su] .at2-map path:not([data-r=su]) { opacity: .28; }
+.at2[data-zoom=ne] .at2-map path[data-r=ne], .at2[data-zoom=se] .at2-map path[data-r=se], .at2[data-zoom=nco] .at2-map path[data-r=nco], .at2[data-zoom=su] .at2-map path[data-r=su] { fill: var(--rc); }
+.at2-mk { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; display: none; place-items: center; border-radius: 50%; background: var(--mc); color: #fff; border: 2px solid #fff; box-shadow: 0 6px 16px rgba(11, 36, 82, .3); cursor: pointer; transition: transform 200ms ease; }
+.at2-mk.on { display: grid; animation: mkpop 420ms var(--ease-out, ease) both; animation-delay: calc(var(--n, 0) * 70ms); }
+.at2-mk svg { width: 1.4rem; height: 1.4rem; }
+.at2-mk-l { position: absolute; bottom: calc(100% + .45rem); left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; font-size: .8125rem; line-height: 1.2; padding: .3rem .6rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 150ms ease; z-index: 3; }
+.at2-mk:hover .at2-mk-l, .at2-mk:focus-visible .at2-mk-l, .at2-mk[aria-pressed=true] .at2-mk-l { opacity: 1; }
+.at2-mk:hover { transform: scale(1.08); }
+.at2-mk[aria-pressed=true] { outline: 3px solid var(--navy); outline-offset: 2px; z-index: 2; }
+.at2-mk:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.at2-back { position: absolute; top: .5rem; left: .5rem; z-index: 4; min-height: 2.5rem; padding: .4rem .95rem; background: #fff; color: var(--ink); border: 1px solid #c9cdc6; font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; }
+.at2-back:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.at2-back:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.at2-note { position: absolute; left: .5rem; right: .5rem; bottom: .25rem; z-index: 1; margin: 0; font-size: .75rem; color: var(--muted); max-width: none; }
+@keyframes mkpop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .at2-mk.on { animation: none; } .at2-map path { transition: none; } }
+.at2-mk > svg { width: 1.75rem; height: 1.75rem; flex: none; }
+.at2-mk > svg path, .at2-mk > svg circle { stroke-width: 1.9; }
+.at2-note { right: auto; width: fit-content; max-width: calc(100% - 1rem); padding: .2rem .5rem; background: rgba(255, 255, 255, .85); z-index: 5; }
+.foot-logo { display: inline-flex; align-items: center; min-height: 2.75rem; }

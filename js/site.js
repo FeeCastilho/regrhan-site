@@ -160,19 +160,113 @@
     });
   });
 
-  /* mapa por região: passar o mouse pinta a região; tocar/clicar fixa a região e mostra o conteúdo */
+  /* mapa por região: passar o mouse pinta a região; tocar/clicar dá zoom e mostra as frentes de atuação com ícones */
   document.querySelectorAll('[data-regions]').forEach((root) => {
-    let sel = 'ne';
+    const map = root.querySelector('.at2-map');
+    const svg = map.querySelector('svg');
+    const back = map.querySelector('.at2-back');
+    const note = map.querySelector('.at2-note');
+    const marks = [...map.querySelectorAll('.at2-mk')];
+    const paths = [...svg.querySelectorAll('path[data-r]')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const base = svg.getAttribute('viewBox').split(' ').map(Number);
+    let sel = 'ne', zoomed = null, cur = base.slice(), raf = 0;
     const paint = (r) => { root.dataset.hot = r || sel; };
     paint();
+
+    const pathsOf = {};
+    const of = (r) => pathsOf[r] || (pathsOf[r] = paths.filter((p) => p.dataset.r === r));
+    const bboxes = {};
+    const box = (r) => bboxes[r] || (bboxes[r] = of(r).reduce((m, p) => { const b = p.getBBox(); return [Math.min(m[0], b.x), Math.min(m[1], b.y), Math.max(m[2], b.x + b.width), Math.max(m[3], b.y + b.height)]; }, [1e9, 1e9, -1e9, -1e9]));
+    const target = (r) => {
+      const [x0, y0, x1, y1] = box(r);
+      const ratio = base[2] / base[3];
+      let w = (x1 - x0) * 1.45, h = (y1 - y0) * 1.45;
+      if (w / h < ratio) w = h * ratio;
+      w = Math.min(w, base[2]); h = w / ratio;
+      const x = Math.max(base[0], Math.min((x0 + x1) / 2 - w / 2, base[0] + base[2] - w));
+      const y = Math.max(base[1], Math.min((y0 + y1) / 2 - h / 2, base[1] + base[3] - h));
+      return [x, y, w, h];
+    };
+
+    /* pontos bem dentro da região, bem espalhados, um por frente */
+    const spots = {};
+    const spotsOf = (r, n) => {
+      if (spots[r]) return spots[r];
+      const [x0, y0, x1, y1] = box(r);
+      const ps = of(r);
+      const inside = (x, y) => ps.some((p) => p.isPointInFill(new DOMPoint(x, y)));
+      const step = Math.max(x1 - x0, y1 - y0) / 36, R = step * 2.2;
+      const ring = [[1, 0], [-1, 0], [0, 1], [0, -1], [.7, .7], [-.7, .7], [.7, -.7], [-.7, -.7]];
+      let cand = [];
+      for (let x = x0; x <= x1; x += step) for (let y = y0; y <= y1; y += step) if (inside(x, y) && ring.every(([dx, dy]) => inside(x + dx * R, y + dy * R))) cand.push([x, y]);
+      if (cand.length < n) for (let x = x0; x <= x1; x += step) for (let y = y0; y <= y1; y += step) if (inside(x, y)) cand.push([x, y]);
+      const cx = cand.reduce((a, c) => a + c[0], 0) / cand.length, cy = cand.reduce((a, c) => a + c[1], 0) / cand.length;
+      const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+      const out = [cand.reduce((m, c) => (d2(c, [cx, cy]) < d2(m, [cx, cy]) ? c : m))];
+      while (out.length < n && cand.length > out.length) {
+        out.push(cand.reduce((best, c) => { const m = Math.min(...out.map((o) => d2(c, o))); return m > best[1] ? [c, m] : best; }, [cand[0], -1])[0]);
+      }
+      return (spots[r] = out);
+    };
+
+    const place = () => marks.forEach((m) => { if (m._p) { m.style.setProperty('--x', ((m._p[0] - cur[0]) / cur[2] * 100).toFixed(2) + '%'); m.style.setProperty('--y', ((m._p[1] - cur[1]) / cur[3] * 100).toFixed(2) + '%'); } });
+    const apply = () => { svg.setAttribute('viewBox', cur.map((n) => n.toFixed(2)).join(' ')); place(); };
+    const go = (to, done) => {
+      cancelAnimationFrame(raf);
+      const from = cur.slice();
+      if (reduce) { cur = to.slice(); apply(); if (done) done(); return; }
+      const t0 = performance.now(), D = 650;
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        cur = from.map((v, i) => v + (to[i] - v) * e); apply();
+        if (k < 1) raf = requestAnimationFrame(tick); else if (done) done();
+      };
+      raf = requestAnimationFrame(tick);
+    };
+
+    const sub = (r) => root.querySelector('.at2-d[data-d="' + r + '"] .at2-front');
+    const resetFront = () => { root.querySelectorAll('.at2-front').forEach((p) => { p.textContent = p.dataset.def; }); marks.forEach((m) => m.setAttribute('aria-pressed', 'false')); };
+    const hideMarks = () => marks.forEach((m) => { m.classList.remove('on'); m.setAttribute('aria-pressed', 'false'); });
+    const showMarks = (r) => {
+      const mine = marks.filter((m) => m.dataset.r === r);
+      const pts = spotsOf(r, mine.length);
+      mine.forEach((m, i) => { m._p = pts[i] || pts[0]; m.style.setProperty('--n', String(i)); });
+      place();
+      mine.forEach((m) => m.classList.add('on'));
+    };
+    const choose = (r) => {
+      sel = r; paint();
+      if (zoomed === r) return;
+      zoomed = r; root.dataset.zoom = r;
+      hideMarks(); resetFront();
+      back.hidden = false; note.hidden = false;
+      go(target(r), () => { if (zoomed === r) showMarks(r); });
+    };
+    const zoomOut = () => {
+      if (!zoomed) return;
+      zoomed = null; delete root.dataset.zoom;
+      hideMarks(); resetFront();
+      back.hidden = true; note.hidden = true;
+      go(base.slice());
+    };
+
     root.querySelectorAll('[data-region], path[data-r]').forEach((el) => {
       const r = el.dataset.region || el.dataset.r;
       el.addEventListener('mouseenter', () => paint(r));
       el.addEventListener('mouseleave', () => paint());
       el.addEventListener('focus', () => paint(r));
       el.addEventListener('blur', () => paint());
-      el.addEventListener('click', () => { sel = r; paint(); });
+      el.addEventListener('click', () => choose(r));
     });
+    marks.forEach((m) => m.addEventListener('click', () => {
+      resetFront();
+      m.setAttribute('aria-pressed', 'true');
+      const p = sub(m.dataset.r);
+      if (p) { p.textContent = ''; const b = document.createElement('b'); b.textContent = m.querySelector('.at2-mk-l').textContent; p.append(b, ': ' + m.dataset.d); }
+    }));
+    back.addEventListener('click', zoomOut);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoomOut(); });
   });
 
   /* ativos: interactive map, regions light their pins up one by one */
