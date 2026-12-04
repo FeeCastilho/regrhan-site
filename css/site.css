@@ -2222,3 +2222,11 @@ html, body { overflow-x: clip; }
 .at2-mk > svg path, .at2-mk > svg circle { stroke-width: 1.9; }
 .at2-note { right: auto; width: fit-content; max-width: calc(100% - 1rem); padding: .2rem .5rem; background: rgba(255, 255, 255, .85); z-index: 5; }
 .foot-logo { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* v22: painel só para a região escolhida, sem repetir o card; sem região marcada ao voltar ao Brasil */
+.at2-d--none { background: transparent; color: var(--ink); border-left-color: var(--navy); border: 1px dashed #aab1a8; border-left: .45rem solid #aab1a8; }
+.at2-d--none p { color: var(--ink); }
+.at2:not([data-sel]) .at2-d--none { opacity: 1; visibility: visible; transform: none; transition: opacity 250ms ease; }
+.at2[data-sel=ne] .at2-d[data-d=ne], .at2[data-sel=se] .at2-d[data-d=se], .at2[data-sel=nco] .at2-d[data-d=nco], .at2[data-sel=su] .at2-d[data-d=su] { opacity: 1; visibility: visible; transform: none; transition: opacity 250ms ease, transform 300ms ease; }
+.at2[data-hot=ne]:not([data-sel]) .at2-d[data-d=ne], .at2[data-hot=se]:not([data-sel]) .at2-d[data-d=se], .at2[data-hot=nco]:not([data-sel]) .at2-d[data-d=nco], .at2[data-hot=su]:not([data-sel]) .at2-d[data-d=su] { opacity: 0; visibility: hidden; }
+.at2[data-sel=ne] [data-li=ne], .at2[data-sel=se] [data-li=se], .at2[data-sel=nco] [data-li=nco], .at2[data-sel=su] [data-li=su] { display: none; }

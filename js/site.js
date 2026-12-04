@@ -170,8 +170,8 @@
     const paths = [...svg.querySelectorAll('path[data-r]')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const base = svg.getAttribute('viewBox').split(' ').map(Number);
-    let sel = 'ne', zoomed = null, cur = base.slice(), raf = 0;
-    const paint = (r) => { root.dataset.hot = r || sel; };
+    let sel = null, zoomed = null, cur = base.slice(), raf = 0;
+    const paint = (r) => { const h = zoomed || r || sel; if (h) root.dataset.hot = h; else delete root.dataset.hot; };
     paint();
 
     const pathsOf = {};
@@ -236,16 +236,15 @@
       mine.forEach((m) => m.classList.add('on'));
     };
     const choose = (r) => {
-      sel = r; paint();
       if (zoomed === r) return;
-      zoomed = r; root.dataset.zoom = r;
+      sel = r; zoomed = r; root.dataset.zoom = r; root.dataset.sel = r; paint();
       hideMarks(); resetFront();
       back.hidden = false; note.hidden = false;
       go(target(r), () => { if (zoomed === r) showMarks(r); });
     };
     const zoomOut = () => {
       if (!zoomed) return;
-      zoomed = null; delete root.dataset.zoom;
+      zoomed = null; sel = null; delete root.dataset.zoom; delete root.dataset.sel; paint();
       hideMarks(); resetFront();
       back.hidden = true; note.hidden = true;
       go(base.slice());
