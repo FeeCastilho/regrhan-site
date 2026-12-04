@@ -2230,3 +2230,17 @@ html, body { overflow-x: clip; }
 .at2[data-sel=ne] .at2-d[data-d=ne], .at2[data-sel=se] .at2-d[data-d=se], .at2[data-sel=nco] .at2-d[data-d=nco], .at2[data-sel=su] .at2-d[data-d=su] { opacity: 1; visibility: visible; transform: none; transition: opacity 250ms ease, transform 300ms ease; }
 .at2[data-hot=ne]:not([data-sel]) .at2-d[data-d=ne], .at2[data-hot=se]:not([data-sel]) .at2-d[data-d=se], .at2[data-hot=nco]:not([data-sel]) .at2-d[data-d=nco], .at2[data-hot=su]:not([data-sel]) .at2-d[data-d=su] { opacity: 0; visibility: hidden; }
 .at2[data-sel=ne] [data-li=ne], .at2[data-sel=se] [data-li=se], .at2[data-sel=nco] [data-li=nco], .at2[data-sel=su] [data-li=su] { display: none; }
+
+/* v22: rodapé responsivo (o bloco compacto do v20 forçava 4 colunas no celular) */
+@media (max-width: 1000px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--gutter); } .foot-brand { grid-column: 1 / -1; grid-template-columns: none; } }
+@media (max-width: 600px) {
+  .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .foot-brand { gap: .75rem; }
+  .foot-brand p { max-width: 36ch; font-size: var(--step-body); }
+  .foot-brand .foot-mail { margin-right: 0; min-height: 2.75rem; }
+  .foot-col h2 { font-size: var(--step-body); margin-bottom: .6rem; }
+  .foot-col li { padding-block: .2rem; }
+  .foot-col:not(.foot-contact) > ul a { font-size: var(--step-body); display: inline-flex; align-items: center; min-height: 2.5rem; }
+  .foot-contact ul { gap: .9rem; }
+  .foot-bottom { gap: .5rem; }
+}
