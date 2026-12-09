@@ -1,8 +1,20 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/home/",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/area-restrita",
+      "destination": "https://hub.metadata.net/",
       "permanent": true
     },
     {
@@ -12,63 +24,139 @@
     },
     {
       "source": "/quem-somos/",
-      "destination": "/quem-somos.html",
+      "destination": "/quem-somos",
       "permanent": true
     },
     {
       "source": "/ativos/",
-      "destination": "/ativos.html",
+      "destination": "/ativos",
       "permanent": true
     },
     {
       "source": "/gestao-de-fornecedores/",
-      "destination": "/gestao-de-fornecedores.html",
+      "destination": "/gestao-de-fornecedores",
       "permanent": true
     },
     {
       "source": "/gestao-documental-de-subcontratados-e-terceiros/",
-      "destination": "/gestao-documental-de-subcontratados-e-terceiros.html",
+      "destination": "/gestao-documental-de-subcontratados-e-terceiros",
       "permanent": true
     },
     {
       "source": "/autorizacao-de-acesso-de-terceiros/",
-      "destination": "/autorizacao-de-acesso-de-terceiros.html",
+      "destination": "/autorizacao-de-acesso-de-terceiros",
       "permanent": true
     },
     {
       "source": "/gerenciamento-de-visitantes/",
-      "destination": "/gerenciamento-de-visitantes.html",
+      "destination": "/gerenciamento-de-visitantes",
       "permanent": true
     },
     {
       "source": "/homologacao-de-fornecedores/",
-      "destination": "/homologacao-de-fornecedores.html",
+      "destination": "/homologacao-de-fornecedores",
       "permanent": true
     },
     {
       "source": "/terceirize-servicos-de-profissionais-qualificados/",
-      "destination": "/terceirize-servicos-de-profissionais-qualificados.html",
+      "destination": "/terceirize-servicos-de-profissionais-qualificados",
       "permanent": true
     },
     {
       "source": "/fale-conosco/",
-      "destination": "/fale-conosco.html",
+      "destination": "/fale-conosco",
       "permanent": true
     },
     {
       "source": "/trabalhe-conosco/",
-      "destination": "/trabalhe-conosco.html",
+      "destination": "/trabalhe-conosco",
       "permanent": true
     },
     {
       "source": "/faq/",
-      "destination": "/faq.html",
+      "destination": "/faq",
       "permanent": true
     },
     {
       "source": "/politica-de-privacidade/",
-      "destination": "/politica-de-privacidade.html",
+      "destination": "/politica-de-privacidade",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }
