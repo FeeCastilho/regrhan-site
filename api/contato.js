@@ -2,7 +2,7 @@
    Roda como função da Vercel e manda o e-mail pela API da Resend.
    Variáveis de ambiente (Vercel > Settings > Environment Variables):
      RESEND_API_KEY  chave da Resend (obrigatória)
-     MAIL_TO         quem recebe o Fale conosco (padrão: contato@regrhan.com)
+     MAIL_TO         quem recebe o Fale conosco (padrão: comercial@regrhan.com)
      MAIL_TO_RH      quem recebe os currículos do Trabalhe conosco (ex.: rh@regrhan.com). Se faltar, usa MAIL_TO
      MAIL_FROM       remetente com domínio verificado na Resend (ex.: Site Regrhan <site@regrhan.com>)
    Sem a chave, a função responde 503 e o site abre o e-mail pronto como plano B. */
@@ -52,7 +52,7 @@ module.exports = async (req, res) => {
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: process.env.MAIL_FROM || 'Site Regrhan <onboarding@resend.dev>',
-        to: [(def.destino && process.env[def.destino]) || process.env.MAIL_TO || 'contato@regrhan.com'],
+        to: [(def.destino && process.env[def.destino]) || process.env.MAIL_TO || 'comercial@regrhan.com'],
         reply_to: campos['E-mail'],
         subject, text, html,
         ...(attachments.length ? { attachments } : {}),
